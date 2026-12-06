@@ -16,6 +16,8 @@ python scripts/download_models.py
 python prepare_data.py --audio-dir /path/to/mtg-jamendo
 ```
 
+Setup clones the pinned FlowDec source into `external/FlowDec`. The model download puts the official NDAC-75 and FlowDec-75m weights in `models/`. Both directories are ignored by Git.
+
 Download and unpack the full-quality [MTG-Jamendo audio](https://github.com/MTG/mtg-jamendo-dataset#downloading-the-data). Preparation downloads `raw.tsv`, groups tracks by artist, and writes an audited split of roughly 80/10/10 of the artists to `data/jamendo.csv`. Pass `--metadata /path/to/raw.tsv` to use a local copy. To reuse known splits, pass `--input-manifest /path/to/splits.csv` with `path,split,group,source_id` columns. Paths can be relative to that CSV. Exact poster scores depend on using the original cohort and checkpoints.
 
 ## Train

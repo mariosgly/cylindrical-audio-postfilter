@@ -332,7 +332,7 @@ def main():
         writer.writeheader()
         writer.writerows({key: row.get(key, '') for key in fields} for row in kept)
     temporary.replace(output)
-    from flow_bitrate.check_postfilter_data import check_loaders
+    from cylindrical_audio_postfilter.check_postfilter_data import check_loaders
     report('Checking actual CPU dataloaders')
     loader_profiles = check_loaders(output, evaluation_seconds, min(args.workers, 4))
     rejected = output.with_suffix('.excluded.csv')

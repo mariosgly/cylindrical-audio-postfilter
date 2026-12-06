@@ -1,4 +1,4 @@
-from flow_bitrate.score_audio import main
+from cylindrical_audio_postfilter.score_audio import main
 
 
 if __name__ == "__main__":

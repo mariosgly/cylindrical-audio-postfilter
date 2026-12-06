@@ -36,4 +36,4 @@ scoring = [
 ]
 
 [tool.setuptools]
-packages = ["flow_bitrate"]
+packages = ["cylindrical_audio_postfilter"]

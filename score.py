@@ -1,4 +1,4 @@
-from flow_bitrate.score_jamendo import main
+from cylindrical_audio_postfilter.score_jamendo import main
 
 
 if __name__ == "__main__":

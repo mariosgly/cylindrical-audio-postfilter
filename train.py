@@ -1,4 +1,4 @@
-from flow_bitrate.train_postfilter import main
+from cylindrical_audio_postfilter.train_postfilter import main
 
 
 if __name__ == "__main__":
