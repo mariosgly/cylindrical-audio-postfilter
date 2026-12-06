@@ -4,6 +4,8 @@ Aramis Tanelus and Marios Glytsos
 
 Can magnitude-aware phase weighting improve a generative audio postfilter? We compare Cartesian and cylindrical flow matching and a disk-induced phase loss. Each model refines audio at 4.5 kbps from the same frozen NDAC-75 codec.
 
+Distillation repo: https://github.com/aramist/flow_map_matching
+
 ## Install and prepare data
 
 Run from the repository root on Linux with an NVIDIA GPU compatible with CUDA 12.6. Install Conda and Git first.
