@@ -6,6 +6,8 @@ Can magnitude-aware phase weighting improve a generative audio postfilter? We co
 
 Distillation repo: https://github.com/aramist/flow_map_matching
 
+[Listen to the Jamendo audio demo](https://mariosgly.github.io/cylindrical-audio-postfilter-demo/).
+
 ## Install and prepare data
 
 Run from the repository root on Linux with an NVIDIA GPU compatible with CUDA 12.6. Install Conda and Git first.
@@ -30,13 +32,17 @@ python train.py --geometry cylindrical --phase-loss disk --ema   --batch-size 4 
 
 Training uses two-second mono crops at 48 kHz and writes `last.ckpt` inside `runs/`. The command above uses one GPU and accumulates 64 crops per update. Use `--devices 2 --accumulate 8` for the same effective batch on two GPUs. To resume, repeat the run's arguments with `--resume /path/to/last.ckpt`.
 
-For the 23.7M-parameter comparisons, add `--flowdec-match capacity` and set the geometry, loss, and update limit as follows. Give each run a distinct `--name`.
+### Model options
 
-| Model | Geometry and loss flags | `--max-updates` |
-| --- | --- | ---: |
-| Cartesian | `--geometry cartesian` | 12117 |
-| Cylindrical | `--geometry cylindrical` | 12051 |
-| Cylindrical with disk loss | `--geometry cylindrical --phase-loss disk` | 20000 |
+- **Cartesian** (`--geometry cartesian`) takes a straight path and learns real and imaginary velocities. `--geometry disk` is an alias.
+- **Cylindrical** (`--geometry cylindrical`) learns magnitude and phase velocities with equal weight. Phase follows the shortest arc.
+- **Disk loss** (`--geometry cylindrical --phase-loss disk`) gives phase errors more weight where the signal is louder.
+- **State-weighted loss** (`--geometry cylindrical --phase-loss state-weighted`) weights phase errors by magnitude relative to the noise level. Supply the original calibration JSON with `--phase-calibration`.
+- **Warped disk** (`--geometry warped-disk`) bends the Cartesian path to reduce magnitude cancellation.
+
+Use `--geometry cartesian --backbone flowdec` to train the FlowDec backbone. Some `--ablation` presets also add a high-frequency reconstruction loss. See [the presets](cylindrical_audio_postfilter/jamendo_ablation.py).
+
+For the 23.7M-parameter poster runs, add `--flowdec-match capacity`. Set `--max-updates` to 12117 for Cartesian, 12051 for cylindrical, or 20000 for disk loss.
 
 ## Score
 
